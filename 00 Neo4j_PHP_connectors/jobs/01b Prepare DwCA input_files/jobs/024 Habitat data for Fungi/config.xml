@@ -43,7 +43,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;HabitatData4Fungi
 ### OK 4of4: Convert taxon.tab, use EOLid value for taxonID.
 ### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 ### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;HabitatData4Fungi-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen HabitatData4Fungi_finale
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;HabitatData4Fungi-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;HabitatData4Fungi-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;HabitatData4Fungi&quot;}&apos; # + _analyzed
 ### generates HabitatData4Fungi_finale_analyzed.tar.gz
 
 ### rename

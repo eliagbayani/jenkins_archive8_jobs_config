@@ -44,7 +44,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;BLengthD4NAmeBeet
 ### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 ### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;BLengthD4NAmeBeetles-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen BLengthD4NAmeBeetles_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;BLengthD4NAmeBeetles-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;BLengthD4NAmeBeetles-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;BLengthD4NAmeBeetles&quot;}&apos; # + _analyzed
 ### generates BLengthD4NAmeBeetles_finale_analyzed.tar.gz
 
 ### rename

@@ -45,7 +45,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;HarvardMusCompaZo
 ### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 ### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;HarvardMusCompaZoo-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen HarvardMusCompaZoo_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;HarvardMusCompaZoo-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;HarvardMusCompaZoo-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;HarvardMusCompaZoo&quot;}&apos; # + _analyzed
 
 ### rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
