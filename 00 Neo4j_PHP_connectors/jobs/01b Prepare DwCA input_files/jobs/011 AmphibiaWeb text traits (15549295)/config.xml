@@ -69,7 +69,7 @@ cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;13318109_AmphibiaWeb-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
-# OK step 7:
+# OK step 7: Generates input_files/Taxon.tsv Traits.tsv
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;concept_id&quot;: &quot;13318109&quot;, &quot;supplied_name&quot;: &quot;AmphibiaWeb&quot;}&apos;
 ### OR php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;13318109_AmphibiaWeb_TB_1_0.tar.gz&quot;}&apos;
