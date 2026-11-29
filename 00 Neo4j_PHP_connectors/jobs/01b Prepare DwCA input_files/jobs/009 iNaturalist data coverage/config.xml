@@ -42,11 +42,11 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;iNat-with-hC_neo4
 
 ### OK 4of4: Convert taxon.tab, use EOLid value for taxonID.
 ### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;iNat-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen iNat_finale
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;iNat_finale&quot;}&apos;
+### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;iNat-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen iNat_finale
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;iNat-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
 ### rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-SOURCE=&quot;iNat_finale_analyzed.tar.gz&quot;
+SOURCE=&quot;iNat-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;iNat_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 rm -f iNat_finale.tar.gz

@@ -46,12 +46,12 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 #      Reminder: All taxonID is now EOLid. Images from Media tab now excluded.
 # generates AnimalDiversityWeb_final.tar.gz
 ###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;AnimalDiversityWeb-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen AnimalDiversityWeb_finale
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;AnimalDiversityWeb_finale&quot;}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;AnimalDiversityWeb-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
 exit 0
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-SOURCE=&quot;AnimalDiversityWeb_finale_analyzed.tar.gz&quot;
+SOURCE=&quot;AnimalDiversityWeb-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;AnimalDiversityWeb_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 rm -f AnimalDiversityWeb_finale.tar.gz

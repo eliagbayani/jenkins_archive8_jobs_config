@@ -43,13 +43,13 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;PaleobiologyDB-wi
 
 ### OK 4of4: Convert taxon.tab, use EOLid value for taxonID.
 ### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;PaleobiologyDB-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen PaleobiologyDB_finale
+### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;PaleobiologyDB-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen PaleobiologyDB_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;PaleobiologyDB_finale&quot;}&apos; #gen PaleobiologyDB_finale_analyzed
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;PaleobiologyDB-with-hC_neo4j_1_eolID&quot;}&apos; # + _analyzed
 
 ### rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-SOURCE=&quot;PaleobiologyDB_finale_analyzed.tar.gz&quot;
+SOURCE=&quot;PaleobiologyDB-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;PaleobiologyDB_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 </command>
