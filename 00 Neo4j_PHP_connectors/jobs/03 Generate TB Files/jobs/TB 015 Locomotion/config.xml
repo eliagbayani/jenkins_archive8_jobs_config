@@ -63,9 +63,9 @@ php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion
                          &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos; # + &apos;-with-hC&apos;
 # What it does: reads 23072941_Locomotion.tar.gz and writes 23072941_Locomotion-with-hC.tar.gz, the same DwCA (other extensions carried over),
 #   with higherClassification in taxon.tab computed from the ancestry columns (kingdom, phylum, class, order, family, genus) only where it is blank.
-# Why &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot; is needed: this taxon.tab already has a higherClassification column. Without todo_with_hC,
-#   a TB_dwca that already has one stops (&quot;Will NOT compute higherClassification anymore&quot;) and no -with-hC file is made, so the next steps would fail.
-#   With this value, every existing hC is kept and only the blank ones are filled. (Nov 30, 2026) This was hardcoded in DwCA_Utility.php; the parameter makes it visible here.
+# About &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;: Locomotion&apos;s taxon.tab (Nov 30, 2026) has no higherClassification column, so hC is computed for
+#   every taxon either way. The value is kept as a safeguard: if a later taxon.tab has one, a TB_dwca that already has hC would otherwise stop
+#   (&quot;Will NOT compute higherClassification anymore&quot;) with no -with-hC file; with it, existing hC is kept and only the blank ones are filled. (Nov 30, 2026) This was hardcoded in DwCA_Utility.php; the parameter makes it visible here.
 
 #OK 2: This use gnparser one name at a time. Not entire file.
 php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
