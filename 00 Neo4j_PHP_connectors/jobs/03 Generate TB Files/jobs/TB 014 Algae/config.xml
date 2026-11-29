@@ -69,7 +69,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Algae-wi
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Algae-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072529_Algae_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Algae_finale&quot;}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Algae_finale&quot;, &quot;supplied_name&quot;: &quot;Algae&quot;}&apos;
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources

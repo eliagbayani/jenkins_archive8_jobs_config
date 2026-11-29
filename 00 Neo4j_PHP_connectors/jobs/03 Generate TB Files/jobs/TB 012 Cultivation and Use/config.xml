@@ -71,7 +71,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23067266_Cultivat
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23067266_Cultivation_and_Use-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23067266_Cultivation_and_Use_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23067266_Cultivation_and_Use_finale&quot;}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23067266_Cultivation_and_Use_finale&quot;, &quot;supplied_name&quot;: &quot;CultivationUse&quot;}&apos;
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources

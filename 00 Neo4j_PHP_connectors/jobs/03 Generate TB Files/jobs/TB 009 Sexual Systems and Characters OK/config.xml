@@ -76,7 +76,7 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22943466_Sexual_S
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22943466_Sexual_Syst_and_Char-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22943466_Sexual_Syst_and_Char_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22943466_Sexual_Syst_and_Char_finale&quot;}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22943466_Sexual_Syst_and_Char_finale&quot;, &quot;supplied_name&quot;: &quot;SexualSystems&quot;}&apos;
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
