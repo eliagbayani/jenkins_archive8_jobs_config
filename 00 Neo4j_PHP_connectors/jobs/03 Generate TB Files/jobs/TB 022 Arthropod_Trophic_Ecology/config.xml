@@ -87,7 +87,7 @@ exit 0
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 24478349_Arthropod_Trop_Ecol_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_finale&quot;}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_finale&quot;, &quot;supplied_name&quot;: &quot;ArthropodTE&quot;}&apos;
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
