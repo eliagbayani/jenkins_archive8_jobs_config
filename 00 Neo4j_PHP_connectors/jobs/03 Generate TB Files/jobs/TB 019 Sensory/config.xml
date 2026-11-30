@@ -78,19 +78,19 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23073052_Sensory_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory_finale&quot;, &quot;supplied_name&quot;: &quot;Sensory&quot;}&apos;
+SOURCE=&quot;23073052_Sensory_finale_analyzed&quot;
+TARGET=&quot;23073052_Sensory_TraitBank&quot;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory_finale&quot;, &quot;supplied_name&quot;: &quot;Sensory&quot;}&apos; # + _analyzed = $SOURCE
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-cp 23073052_Sensory_finale.tar.gz 23073052_Sensory_TraitBank.tar.gz
-ls -lt 23073052_Sensory_finale.tar.gz
-ls -lt 23073052_Sensory_TraitBank.tar.gz
-rm -f 23073052_Sensory_finale.tar.gz
+mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+ls -lt &quot;$TARGET.tar.gz&quot;
 ###exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory_TraitBank&quot;}&apos; #Generates the /input_files/ back to TB_files.
+php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
 #Build other projects: [TB 020 Aquatic Ecology]</command>
       <configuredLocalRules/>

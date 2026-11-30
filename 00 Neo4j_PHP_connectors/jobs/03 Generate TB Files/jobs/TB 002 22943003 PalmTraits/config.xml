@@ -69,19 +69,19 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22943003_PalmTrai
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22943003_PalmTraits-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22943003_PalmTraits_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22943003_PalmTraits_finale&quot;, &quot;supplied_name&quot;: &quot;PalmTraits&quot;}&apos;
+SOURCE=&quot;22943003_PalmTraits_finale_analyzed&quot;
+TARGET=&quot;22943003_PalmTraits_TraitBank&quot;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22943003_PalmTraits_finale&quot;, &quot;supplied_name&quot;: &quot;PalmTraits&quot;}&apos; # + _analyzed = $SOURCE
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-cp 22943003_PalmTraits_finale.tar.gz 22943003_PalmTraits_TraitBank.tar.gz
-ls -lt 22943003_PalmTraits_finale.tar.gz
-ls -lt 22943003_PalmTraits_TraitBank.tar.gz
-rm -f 22943003_PalmTraits_finale.tar.gz
+mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+ls -lt &quot;$TARGET.tar.gz&quot;
 ###exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;22943003_PalmTraits_TraitBank&quot;}&apos; #Generates the /input_files/ back to TB_files.
+php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
 </command>
       <configuredLocalRules/>

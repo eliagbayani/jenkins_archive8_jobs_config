@@ -91,14 +91,14 @@ php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_a
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
 php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale
 
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale&quot;, &quot;supplied_name&quot;: &quot;BruscaBrusca&quot;}&apos;
+SOURCE=&quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale_analyzed&quot;
+TARGET=&quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_TraitBank&quot;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale&quot;, &quot;supplied_name&quot;: &quot;BruscaBrusca&quot;}&apos; # + _analyzed = $SOURCE
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-cp 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale.tar.gz 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_TraitBank.tar.gz
-ls -lt 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale.tar.gz
-ls -lt 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_TraitBank.tar.gz
-rm -f 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_finale.tar.gz
+mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+ls -lt &quot;$TARGET.tar.gz&quot;
 exit 0
 #======================================== end of Part 2
 #build other proj: [TB 005 Dietary Traits]</command>

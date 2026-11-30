@@ -1,0 +1,111 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <jenkins.model.BuildDiscarderProperty>
+      <strategy class="hudson.tasks.LogRotator">
+        <daysToKeep>-1</daysToKeep>
+        <numToKeep>5</numToKeep>
+        <artifactDaysToKeep>-1</artifactDaysToKeep>
+        <artifactNumToKeep>-1</artifactNumToKeep>
+        <removeLastBuild>false</removeLastBuild>
+      </strategy>
+    </jenkins.model.BuildDiscarderProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>cd /var/www/html/eol_php8_code/update_resources/connectors
+#======================================== Part 1 24478349_Arthropod_Trop_Ecol
+
+php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;24478349&quot; , &quot;redownload_zip_file_YN&quot;: 0}&apos; #-&gt; https://doi.org/10.5281/zenodo.24478349
+#exit 0 #check if it has blank measurementValue
+# downloads zip file: TB_files/24478349.zip
+# extracts to:        TB_files/24478349_Arthropod_Trop_Ecol/input_files/*.*
+# generates:          24478349_Arthropod_Trop_Ecol.tar.gz
+
+#======================================== Part 3
+###php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_TraitBank&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #Generates the /input_files/ back to TB_files.
+###exit 0
+#======================================== Part 4
+###php generate_csv_new_model.php _ &apos;{&quot;concept_id&quot;: &quot;24478349&quot;, &quot;redownload_zip_file_YN&quot;: 0}&apos; #FINALLY generates the CSVs for import
+###exit 0
+#======================================== Part 5: 02 Generate CSVs for Import
+# first run: Oct 9, 2026
+###cd /var/www/html/eol_php8_code/update_resources/connectors
+# source is: 24478349_Arthropod_Trop_Ecol_TraitBank.tar.gz
+###php generate_csv_4EOLneo4j.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_TraitBank&quot;, &quot;eol_resource_id&quot;: &quot;R24478349&quot;}&apos;
+###exit 0
+# generates CSV files for import to Neo4j
+# /neo4j_imports/nodes/*.csv
+# /neo4j_imports/edges/*.csv
+
+#======================================== Part 2
+#OK 0: case where lifeStage|bodyPart|sex is a col in MoF =&gt; move to a col in occurrence.
+# source: 24478349_Arthropod_Trop_Ecol.tar.gz
+# generates: 24478349_Arthropod_Trop_Ecol_meta_recoded.tar.gz
+php resource_utility.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_meta_recoded&quot;, &quot;task&quot;: &quot;metadata_recoding&quot;}&apos;
+cd /var/www/html/eol_php8_code/applications/content_server/resources
+cp 24478349_Arthropod_Trop_Ecol_meta_recoded.tar.gz 24478349_Arthropod_Trop_Ecol.tar.gz #back to filename of source
+cd /var/www/html/eol_php8_code/update_resources/connectors
+#IMPORTANT: If you will undergo metadata_recoding, you need to update these 2 files:
+#connectors/resource_utility.php
+#lib/connectors/MetaRecodingAPI.php
+#--------------------------------------------------------------- end: metadata_recoding
+
+# ----- 01 Prepare DwCAs -----
+#OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
+# source is: 24478349_Arthropod_Trop_Ecol.tar.gz
+# OLD: php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
+php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
+                         &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos;
+# What does [&quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;] do:
+# Without it, a TB_dwca whose taxon.tab already has higherClassification stops (&quot;Will NOT compute higherClassification anymore&quot;)
+# and makes no &quot;-with-hC&quot; file. With it, that check is skipped and only blank higherClassification values are filled.
+# Here none are blank (all 1,258 taxa have one), so you get a &quot;-with-hC&quot; file with the same hC values, and the rest of the job runs unchanged.
+# 8 other datasets use the same value (Algae, Locomotion, Sensory, etc.; Jenkins &quot;03 Generate TB Files&quot;); 
+# before Nov 30, 2026 they were hardcoded in DwCA_Utility.php.
+# It keeps the job&apos;s file names the same as every other resource&apos;s.
+#--------------------------------------------------------------- end: Step 1
+
+#OK 2: This use gnparser one name at a time. Not entire file.
+php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+
+#OK 3: Start matching taxa
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+exit 0
+
+#OK 4: Convert taxon.tab, use EOLid value for taxonID.
+# REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
+php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 24478349_Arthropod_Trop_Ecol_finale
+
+#OK 5:
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_finale&quot;, &quot;supplied_name&quot;: &quot;ArthropodTE&quot;}&apos;
+
+#OK 6: rename
+cd /var/www/html/eol_php8_code/applications/content_server/resources
+cp 24478349_Arthropod_Trop_Ecol_finale.tar.gz 24478349_Arthropod_Trop_Ecol_TraitBank.tar.gz
+ls -lt 24478349_Arthropod_Trop_Ecol_finale.tar.gz
+ls -lt 24478349_Arthropod_Trop_Ecol_TraitBank.tar.gz
+rm -f 24478349_Arthropod_Trop_Ecol_finale.tar.gz
+###exit 0
+#======================================== end of Part 2
+#======================================== Part 3
+cd /var/www/html/eol_php8_code/update_resources/connectors
+php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;24478349_Arthropod_Trop_Ecol_TraitBank&quot;}&apos; #Generates the /input_files/ back to TB_files.
+exit 0
+#TB 010 Circadian Rhythm</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>
