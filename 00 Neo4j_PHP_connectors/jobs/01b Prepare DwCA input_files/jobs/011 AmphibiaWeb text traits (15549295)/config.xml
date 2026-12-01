@@ -54,12 +54,12 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 
 TARGET=&quot;13318109_AmphibiaWeb_TB_1_0.tar.gz&quot;
 # OK step 5: this also converts references identifier to DOI_URL :=&gt; Generate CSVs for Import job
-###php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;13318109_AmphibiaWeb_finale&quot;}&apos;                #gen 13318109_AmphibiaWeb_finale_analyzed
+### -SKIPPED- php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;13318109_AmphibiaWeb_finale&quot;}&apos;                #gen 13318109_AmphibiaWeb_finale_analyzed
 # Step 6 rename
-###cd /var/www/html/eol_php8_code/applications/content_server/resources
-###SOURCE=&quot;13318109_AmphibiaWeb_finale_analyzed.tar.gz&quot;
-###mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
-###exit 0 # the end
+### -SKIPPED- cd /var/www/html/eol_php8_code/applications/content_server/resources
+### -SKIPPED- SOURCE=&quot;13318109_AmphibiaWeb_finale_analyzed.tar.gz&quot;
+### -SKIPPED- mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
+### -SKIPPED- exit 0 # the end
 
 # OK step 5: this also converts references identifier to DOI_URL :=&gt; Taxon.tsv/Traits.tsv route
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;13318109_AmphibiaWeb-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;AmphibiaW&quot;}&apos; # + _analyzed
@@ -72,10 +72,43 @@ mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 # OK step 7: Generates input_files/Taxon.tsv Traits.tsv
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;concept_id&quot;: &quot;13318109&quot;, &quot;supplied_name&quot;: &quot;AmphibiaWeb&quot;}&apos;
-### OR php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;13318109_AmphibiaWeb_TB_1_0.tar.gz&quot;}&apos;
+# the citation for the MoF&apos;s source values: row [13318109_AmphibiaWeb] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
+### OR 
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;13318109_AmphibiaWeb_TB_1_0.tar.gz&quot;}&apos;
 exit 0 # the end
+#build other projects: [012 MoftheAES_resources]
 
-#build other projects: [012 MoftheAES_resources]</command>
+#Both commands do the same thing. They convert AmphibiaWeb&apos;s old-style EOL archive into the three files TraitBank uses now: Taxon.tsv, Traits.tsv and Sources.tsv.
+#The two forms
+#- With &quot;concept_id&quot;: &quot;13318109&quot;, &quot;supplied_name&quot;: &quot;AmphibiaWeb&quot;, the script builds the file name itself: 13318109_ + AmphibiaWeb + _TB_1_0.tar.gz.
+#- With &quot;source&quot;: &quot;13318109_AmphibiaWeb_TB_1_0.tar.gz&quot;, you give that same file name directly.
+#- The source form is the simpler one, added Nov 28. It works with any old-style archive name, e.g. FishBase_TraitBank_1_0.tar.gz. If you give both forms, they must name the same file.
+
+#Input, output and report (all under the content resources folder)
+#- Input: 13318109_AmphibiaWeb_TB_1_0.tar.gz.
+#- Output: TB_files_from_DwCA/13318109_AmphibiaWeb_TraitBank/input_files/, holding Taxon.tsv, Traits.tsv and Sources.tsv. 
+#          The folder is made fresh on every run.
+#- Report: TB_files_from_DwCA/13318109_AmphibiaWeb_convert_debug_&lt;date&gt;.txt. It lists row counts, what was done with each table, 
+#          and 3 summary tables about sources at the end.
+
+#What happens to the data
+#- Taxon.tsv (from the taxon table):
+#  - EOLid is renamed taxonKey.
+#  - The web link is merged into source.
+#  - Leftover notes from match_taxa_2DH are removed.
+#  - References attached to taxa are left out, per the new policy.
+#- Traits.tsv (from the measurement table):
+#  - There is one row per trait.
+#  - Each row gets its species name and taxonKey, found through the occurrence it belongs to.
+#  - Extra details stored as child rows (e.g. life stage, sex, body part) become columns on their trait.
+#  - Occurrence details are copied onto each trait of that occurrence.
+#  - Contributors become sources, and only real person IDs are kept: ORCID, FishBase or WoRMS person pages. Made-up EOL URIs and hashes are dropped.
+#- Sources.tsv: only the references the traits actually cite, plus the contributors that were kept.
+
+#What it doesn&apos;t touch
+#- The master sources.tsv is not changed. It&apos;s only compared against, and the report lists which sources are new to it, so they can be added later on purpose.
+#- Nothing is uploaded to Zenodo.
+#===================================== end =====================================</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>

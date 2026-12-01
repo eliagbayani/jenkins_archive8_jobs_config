@@ -50,6 +50,7 @@ mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
 # OK step 7:
 cd /var/www/html/eol_php8_code/update_resources/connectors
+# the citation for the MoF&apos;s source values: row [FishBase] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
 JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 php process_legacy_dwca.php _ &quot;$JSON&quot;
 exit 0 # the end
