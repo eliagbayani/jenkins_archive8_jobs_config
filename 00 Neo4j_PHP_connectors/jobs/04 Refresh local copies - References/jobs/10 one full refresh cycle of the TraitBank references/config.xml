@@ -13,22 +13,18 @@
         <removeLastBuild>false</removeLastBuild>
       </strategy>
     </jenkins.model.BuildDiscarderProperty>
-    <hudson.model.ParametersDefinitionProperty>
-      <parameterDefinitions>
-        <hudson.model.StringParameterDefinition>
-          <name>dm_file</name>
-          <defaultValue>/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/unmappable_identifiers_20261110.tsv</defaultValue>
-          <trim>false</trim>
-        </hudson.model.StringParameterDefinition>
-      </parameterDefinitions>
-    </hudson.model.ParametersDefinitionProperty>
   </properties>
   <scm class="hudson.scm.NullSCM"/>
   <canRoam>true</canRoam>
   <disabled>false</disabled>
   <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
   <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
-  <triggers/>
+  <triggers>
+    <hudson.triggers.TimerTrigger>
+      <spec># Once a day on the 1st and 15th of every month except December:
+H H 5,10,15,20,25 1-12 *</spec>
+    </hudson.triggers.TimerTrigger>
+  </triggers>
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
@@ -59,11 +55,26 @@
     #2.3 With &quot;redownload_zip_file_YN&quot;: 1, a dataset is downloaded only if Zenodo has a different version from ours.
 
 #B. Update the unmappable list
+
 #3. Sync the unmappable list with the datasets
-  # preview: shows what would be added and removed, changes nothing
+  # 1. preview: shows what would be added and removed, changes nothing
   ###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;sync_unmappable_identifiers_with_datasets&quot;, &quot;dry_run_YN&quot;: 1}&apos;
-  # real run, with the new references looked up in CrossRef first
+  # 2. no option: After this I sent to data manager the unmappable_identifiers.tsv file for them to put the citation. OK
+  php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;sync_unmappable_identifiers_with_datasets&quot;}&apos;
+  # 3. real run, with the new references looked up in CrossRef first
   ###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;sync_unmappable_identifiers_with_datasets&quot;, &quot;crossref_YN&quot;: 1}&apos;
+    
+#How the three forms differ:
+#┌──────────────────┬──────────────────┬──────────────────────────────────┬─────────────────────────────────┐
+#│     Command      │ Changes the list │        Changes the master        │         CrossRef calls          │
+#├──────────────────┼──────────────────┼──────────────────────────────────┼─────────────────────────────────┤
+#│ &quot;dry_run_YN&quot;: 1  │ no, preview only │ no                               │ no                              │
+#├──────────────────┼──────────────────┼──────────────────────────────────┼─────────────────────────────────┤
+#│ no option        │ yes              │ no                               │ no                              │
+#├──────────────────┼──────────────────┼──────────────────────────────────┼─────────────────────────────────┤
+#│ &quot;crossref_YN&quot;: 1 │ yes              │ yes, adds the IDs CrossRef finds │ yes, about 3 seconds per new ID │
+#└──────────────────┴──────────────────┴──────────────────────────────────┴─────────────────────────────────┘
+
 
   #3.1 What it reads: the referenceID and source columns of all 21 datasets, from our downloaded copies, so no conversion is needed first.
   #3.2 Adds the references the datasets cite that the master doesn&apos;t have and the list doesn&apos;t have yet. 
@@ -81,6 +92,10 @@
   #4.1 The updated unmappable_identifiers.tsv is copied automatically to /Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/.
   #4.2 Commit and push it in that repo (private: EOL/unmappable_reference_identifiers) for the Data Manager.
 #5. Bring in the Data Manager&apos;s citations
+
+###dm_file=&quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/unmappable_identifiers_$(TZ=Asia/Manila date +%Y%m%d).tsv&quot;
+###echo &quot;dm_file: $dm_file&quot;
+
   # preview
   ###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, 
   ###                              &quot;file&quot;: &quot;&apos;&quot;$dm_file&quot;&apos;&quot;, &quot;dry_run_YN&quot;: 1}&apos;
@@ -123,7 +138,10 @@
     #8.2 References cited only in source don&apos;t need a rebuild: the converter only checks that they&apos;re in the master. 
     #.   A rebuild would just update the dataset&apos;s report of missing references (&lt;concept_id&gt;_UndefinedRefIDs_debug_&lt;date&gt;.txt).
     
-#------------------------------------------------------
+    
+
+    
+#------------------------------------------------------ maybe don&apos;t use below, use above instead, more comprehensive.
 #The older path (still works, replaced by step 3)
 #The same result in several runs. It reads the converter&apos;s reports instead of the datasets, so every dataset must be converted first (step 8).
 

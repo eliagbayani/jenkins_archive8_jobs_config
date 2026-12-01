@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>#exit 0
+      <command>exit 0
 #Hi Eli, 
 #When the taxonKey column contains pipe-delimited values, it means that the taxon has been mapped manually. 
 #If the trait data set has a higher taxon that is not represented in our hierarchy, we map it to all the subgroups that are 
@@ -105,6 +105,16 @@ exit 0
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>
-  <publishers/>
+  <publishers>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>TB 005 Dietary Traits</childProjects>
+      <threshold>
+        <name>SUCCESS</name>
+        <ordinal>0</ordinal>
+        <color>BLUE</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
   <buildWrappers/>
 </project>

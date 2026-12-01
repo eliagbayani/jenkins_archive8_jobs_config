@@ -1,0 +1,51 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <jenkins.model.BuildDiscarderProperty>
+      <strategy class="hudson.tasks.LogRotator">
+        <daysToKeep>-1</daysToKeep>
+        <numToKeep>5</numToKeep>
+        <artifactDaysToKeep>-1</artifactDaysToKeep>
+        <artifactNumToKeep>-1</artifactNumToKeep>
+        <removeLastBuild>false</removeLastBuild>
+      </strategy>
+    </jenkins.model.BuildDiscarderProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>cd /var/www/html/eol_php8_code/update_resources/connectors
+
+# first file: &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/unmappable_identifiers_oct28_2026.tsv&quot;
+# 2nd file:   &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/mapping_nov6_2026.tsv&quot;
+# 3rd file:   &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/2026 11 30/unmappable_identifiers.tsv&quot;
+
+dm_file=&quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/2026 11 30/unmappable_identifiers.tsv&quot; #3rd file
+
+#To run it for real, preview first, then do a draft, or proceed to publish with `&quot;publish&quot;: 1`
+
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, &quot;file&quot;: &quot;&apos;&quot;$dm_file&quot;&apos;&quot;, 
+###                              &quot;dry_run_YN&quot;: 1, &quot;replace_existing_YN&quot;: 1}&apos;
+
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, &quot;file&quot;: &quot;&apos;&quot;$dm_file&quot;&apos;&quot;, 
+###                              &quot;replace_existing_YN&quot;: 1, &quot;publish&quot;: 1}&apos;
+
+#This will refresh the unmappable_identifiers using local master references.tsv (IMPORTANT STEP)
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;refresh_unmappable_identifiers_usingMaster&quot;}&apos;        #//step 5
+#    - Removes from unmappable_identifiers.tsv the identifiers that now have a citation in our master references.tsv.
+</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

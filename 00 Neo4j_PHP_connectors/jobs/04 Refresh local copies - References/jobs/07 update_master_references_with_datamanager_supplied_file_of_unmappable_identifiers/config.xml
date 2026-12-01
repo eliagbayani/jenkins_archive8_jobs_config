@@ -13,16 +13,6 @@
         <removeLastBuild>false</removeLastBuild>
       </strategy>
     </jenkins.model.BuildDiscarderProperty>
-    <hudson.model.ParametersDefinitionProperty>
-      <parameterDefinitions>
-        <hudson.model.StringParameterDefinition>
-          <name>dm_file</name>
-          <description>data manager&apos;s file</description>
-          <defaultValue>/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/mapping_nov6_2026.tsv</defaultValue>
-          <trim>false</trim>
-        </hudson.model.StringParameterDefinition>
-      </parameterDefinitions>
-    </hudson.model.ParametersDefinitionProperty>
   </properties>
   <scm class="hudson.scm.NullSCM"/>
   <canRoam>true</canRoam>
@@ -37,6 +27,9 @@
 
 # first file: &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/unmappable_identifiers_oct28_2026.tsv&quot;
 # 2nd file:   &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/mapping_nov6_2026.tsv&quot;
+# 3rd file:   &quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/2026 11 30/unmappable_identifiers.tsv&quot;
+
+dm_file=&quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/2026 11 30/unmappable_identifiers.tsv&quot; #3rd file
 
 #To run it for real, preview first, then do a draft, or proceed to publish with `&quot;publish&quot;: 1`
 
@@ -49,6 +42,23 @@
 #This will refresh the unmappable_identifiers using local master references.tsv (IMPORTANT STEP)
 ###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;refresh_unmappable_identifiers_usingMaster&quot;}&apos;        #//step 5
 #    - Removes from unmappable_identifiers.tsv the identifiers that now have a citation in our master references.tsv.
+
+# ---------------------------------------------------------------------------------------------------------------
+# NEW REFERENCES from the Data Manager (e.g. new_references.tsv): identifier&lt;TAB&gt;citation (old header full_reference also OK)
+# Same task + &quot;skip_unmappable_update_YN&quot;: 1 -&gt; unmappable_identifiers.tsv is left as is (new references were never on it).
+# Identifiers already in the master are skipped (listed); add &quot;replace_existing_YN&quot;: 1 to replace their citation instead.
+# To use: comment out the live line above, set new_file, then uncomment ONE of the lines below (preview first).
+###new_file=&quot;/Volumes/Crucial_2TB/Desktop_Main/GitHub/unmappable_reference_identifiers/YYYY MM DD/new_references.tsv&quot;
+
+# 1. preview only: changes nothing
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, &quot;file&quot;: &quot;&apos;&quot;$new_file&quot;&apos;&quot;,
+###                              &quot;skip_unmappable_update_YN&quot;: 1, &quot;dry_run_YN&quot;: 1}&apos;
+# 2. adds to the master, copies it to the GitHub folder, uploads a DRAFT to Zenodo (review and publish it there)
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, &quot;file&quot;: &quot;&apos;&quot;$new_file&quot;&apos;&quot;,
+###                              &quot;skip_unmappable_update_YN&quot;: 1}&apos;
+# 3. same, but publishes on Zenodo right away -- CANNOT be undone
+###php do_reference_mtce.php _ &apos;{&quot;task&quot;: &quot;update_master_references_with_datamanager_supplied_file_of_unmappable_identifiers&quot;, &quot;file&quot;: &quot;&apos;&quot;$new_file&quot;&apos;&quot;,
+###                              &quot;skip_unmappable_update_YN&quot;: 1, &quot;publish&quot;: 1}&apos;
 </command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
