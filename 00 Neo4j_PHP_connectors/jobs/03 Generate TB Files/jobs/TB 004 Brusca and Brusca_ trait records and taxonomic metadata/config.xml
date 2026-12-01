@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0
+      <command>exit 0 #still, Brusca still doesn&apos;t feel like it is ready for processing
 #Hi Eli, 
 #When the taxonKey column contains pipe-delimited values, it means that the taxon has been mapped manually. 
 #If the trait data set has a higher taxon that is not represented in our hierarchy, we map it to all the subgroups that are 
@@ -37,7 +37,7 @@
 #----------------
 cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta
-php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22777311&quot; , &quot;redownload_zip_file_YN&quot;: 0}&apos;  	#-&gt; https://doi.org/10.5281/zenodo.22777311
+php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22777311&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos;  	#-&gt; https://doi.org/10.5281/zenodo.22777311
 exit 0
 # downloads zip file: TB_files/22777311.zip
 # extracts to:        TB_files/22777311_Brusca_and_Brus_trai_reco_and_taxo_meta/input_files/*.*
@@ -72,17 +72,16 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # ----- 01 Prepare DwCAs -----
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta.tar.gz
-php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
-#exit 0
+#SKIPPED php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
-#exit 0
+#SKIPPED php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
-### IT HAS higherClassification AND canonicalName ALREADY
+###IMPORTANT: IT HAS higherClassification AND canonicalName ALREADY --- STEPS 1 &amp; 2 SKIPPED!
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 cp 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta.tar.gz 22777311_Brusca_and_Brus_trai_reco_and_taxo_meta-with-hC_neo4j_1.tar.gz
 cd /var/www/html/eol_php8_code/update_resources/connectors
+#exit 0
 
 #OK 3: Start matching taxa
 php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
