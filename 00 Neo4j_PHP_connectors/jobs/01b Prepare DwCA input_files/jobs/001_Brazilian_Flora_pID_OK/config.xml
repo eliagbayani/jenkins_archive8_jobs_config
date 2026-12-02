@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0
+      <command>#exit 0
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 ### JUST A UTILITY. This one you&apos;ll need to edit the PHP file and enter wich taxon file you want to process.
@@ -36,22 +36,19 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 ###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #using kingdom, phylum, etc. - Katja&apos;s decision 1Oct2026
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC&quot;}&apos; #OK gen neo4j_1
+php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
 # obsolete php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1&quot;}&apos; #OK gen +_eolID
 # OBSOLETE php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1&quot;, &quot;AncestryIndexVer&quot;: &quot;old&quot;}&apos; #OK gen +_eolID OBSOLETE
 php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
-exit 0
 
-#OK 4: Convert taxon.tab, use EOLid value for taxonID.
-# REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen Brazilian_Flora_finale
+### IMPORTANT: ONLY RUN step 4 IF U WANT DWCA TO BECOME CSV FOR GRAPH DATABASE, IF NOT THEN SKIP THIS STEP:
 
-#php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora_finale&quot;}&apos; #orig
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1_eolID&quot;, &quot;min_year&quot;: 1900, &quot;datacite_search&quot;: false, &quot;supplied_name&quot;: &quot;BrazilFlora&quot;}&apos; #use this moving forward
-
-# rename
+#OK step 5:
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;Brazilian_Flora-with-hC_neo4j_1_eolID&quot;, &quot;min_year&quot;: 1900, &quot;datacite_search&quot;: false, 
+                        &quot;supplied_name&quot;: &quot;BrazilFlora&quot;}&apos; #use this moving forward
+#OK step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;Brazilian_Flora-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;Brazilian_Flora_TraitBank_1_0.tar.gz&quot;
@@ -60,11 +57,9 @@ rm -f Brazilian_Flora_finale.tar.gz
 
 # step 7: convert the DwCA to TraitBank input files (Taxon.tsv, Traits.tsv, Sources.tsv) -&gt; TB_files_from_DwCA/Brazilian_Flora_TraitBank/input_files/
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;Brazilian_Flora_TraitBank_1_0.tar.gz&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 
-#build others: [002_TreatmentBank_OK]
-#              [002_TreatmentBank_OK]
-#004_Wikipedia_traits_OK</command>
+#build others: [002_TreatmentBank_OK]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>
