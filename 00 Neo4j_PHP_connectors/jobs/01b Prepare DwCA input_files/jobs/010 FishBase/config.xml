@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>###exit 0
+      <command>exit 0 #ran already Dec 3, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # OK 1of4: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.

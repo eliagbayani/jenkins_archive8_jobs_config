@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>#exit 0
+      <command>exit 0 #ran aleady Dec 3, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # OK 1: This will add higherClassification in taxon.tab. And rebuild the DwCA.
@@ -33,21 +33,16 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # generates FILENAME-with-hC.tar.gz
 
 # OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC&quot;}&apos; #OK gen neo4j_1
-exit 0
+### RUN ALREADY php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC&quot;}&apos; #OK gen neo4j_1
 
 # OK 3: Start matching taxa:
-###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
-# OK 4: Convert taxon.tab, use EOLid value for taxonID.
-# REMINDER: Multiple scinames with different taxonIDs may have the same canonical thus will have the same EOLid
-# Reminder: All taxonID is now EOLid. Images from Media tab now excluded.
-###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen globi_assoc_finale
-# generates globi_assoc_finale.tar.gz
-
+# step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;}&apos; # + _analyzed
 exit 0
-# rename
+
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;globi_assoc-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;GloBI_TraitBank_1_0.tar.gz&quot;
