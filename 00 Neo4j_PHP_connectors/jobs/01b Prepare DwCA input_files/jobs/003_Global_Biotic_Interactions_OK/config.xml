@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0 #ran aleady Dec 3, 2026
+      <command>###exit 0 #ran aleady Dec 3, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # OK 1: This will add higherClassification in taxon.tab. And rebuild the DwCA.
@@ -36,10 +36,11 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 ### RUN ALREADY php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC&quot;}&apos; #OK gen neo4j_1
 
 # OK 3: Start matching taxa:
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+### RUN ALREADY php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 # step 5:
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;}&apos; # + _analyzed
+###php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;}&apos; # + _analyzed
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;, &quot;other_year_search&quot;: false}&apos;
 exit 0
 
 # step 6: rename
