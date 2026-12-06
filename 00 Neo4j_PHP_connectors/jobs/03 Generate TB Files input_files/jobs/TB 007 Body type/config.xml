@@ -25,7 +25,7 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1
-php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22948922&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.22948922
+###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22948922&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.22948922
 ###exit 0
 # downloads zip file: TB_files/22948922.zip
 # extracts to:        TB_files/22948922_Body_type/input_files/*.*
@@ -52,25 +52,25 @@ php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22948922&
 #OK 0: case where lifeStage is a col in MoF =&gt; move to a col in occurrence.
 # source: 22948922_Body_type.tar.gz
 # generates: 22948922_Body_type_meta_recoded.tar.gz
-php resource_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type_meta_recoded&quot;, &quot;task&quot;: &quot;metadata_recoding&quot;}&apos;
-cd /var/www/html/eol_php8_code/applications/content_server/resources
-cp 22948922_Body_type_meta_recoded.tar.gz 22948922_Body_type.tar.gz #back to filename of source
-cd /var/www/html/eol_php8_code/update_resources/connectors
+###php resource_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type_meta_recoded&quot;, &quot;task&quot;: &quot;metadata_recoding&quot;}&apos;
+###cd /var/www/html/eol_php8_code/applications/content_server/resources
+###cp 22948922_Body_type_meta_recoded.tar.gz 22948922_Body_type.tar.gz #back to filename of source
+###cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # ----- 01 Prepare DwCAs -----
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 22948922_Body_type.tar.gz
-php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
+###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22948922_Body_type_finale
+###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22948922_Body_type-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22948922_Body_type_finale
 
 SOURCE=&quot;22948922_Body_type_finale_analyzed&quot;
 TARGET=&quot;22948922_Body_type_TraitBank&quot;
@@ -86,20 +86,10 @@ ls -lt &quot;$TARGET.tar.gz&quot;
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
-</command>
+#build other proj: [TB 008 Kubitzki]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>
-  <publishers>
-    <hudson.tasks.BuildTrigger>
-      <childProjects>TB 008 Kubitzki</childProjects>
-      <threshold>
-        <name>SUCCESS</name>
-        <ordinal>0</ordinal>
-        <color>BLUE</color>
-        <completeBuild>true</completeBuild>
-      </threshold>
-    </hudson.tasks.BuildTrigger>
-  </publishers>
+  <publishers/>
   <buildWrappers/>
 </project>

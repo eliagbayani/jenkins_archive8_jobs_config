@@ -23,7 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0 #ran already Dec 3, 2026
+      <command>###exit 0 #ran already Dec 3, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # JUST A UTILITY. This one you&apos;ll need to edit the PHP file and enter wich taxon file you want to process. Not part of operation.
@@ -59,7 +59,7 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # OK step 3: Start matching taxa
 # generates WoRMS-with-hC_neo4j_2.tar.gz
 # Here is version for Zenodo. Next versions are for importing to Neo4j.
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;WoRMS-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;WoRMS-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 # step 5
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;WoRMS-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;WoRMS&quot;}&apos; # + _analyzed

@@ -39,18 +39,17 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 ### RUN ALREADY php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 # step 5:
-###php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;}&apos; # + _analyzed
-### RUN ALREADY php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;, &quot;other_year_search&quot;: false}&apos;
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;, &quot;other_year_search&quot;: false}&apos; # + _analyzed
 
 # step 6: rename
-cd /var/www/html/eol_php8_code/applications/content_server/resources
+### RUN ALREADY cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;globi_assoc-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;GloBI_TraitBank_1_0.tar.gz&quot;
-mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
+### RUN ALREADY mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
 # OK step 7:
 cd /var/www/html/eol_php8_code/update_resources/connectors
-# the citation for the MoF&apos;s source values: row [FishBase] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
+# the citation for the MoF&apos;s source values: update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
 JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 php process_legacy_dwca.php _ &quot;$JSON&quot;
 exit 0 # the end

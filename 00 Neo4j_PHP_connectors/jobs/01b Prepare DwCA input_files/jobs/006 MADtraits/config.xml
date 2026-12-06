@@ -23,23 +23,23 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0 #ran already Dec 3, 2026
+      <command>#exit 0 #ran already Dec 3, 2026
 # first run: Apr 6, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
-# OK1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
+# step 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 #      No parentID but has ancestry, though limited still.
 # generates MAD_traits-with-hC.tar.gz
 ###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #using kingdom, phylum, class, order, family, genus
 
-# OK2: This use gnparser one name at a time. Not entire file.
+# step 2: This use gnparser one name at a time. Not entire file.
 # generates MAD_traits-with-hC_neo4j_1.tar.gz
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits-with-hC&quot;}&apos; #gen neo4j_1
+###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits-with-hC&quot;}&apos; #gen neo4j_1
 
-# OK3: Start matching taxa
+# step 3: Start matching taxa
 # generates MAD_traits-with-hC_neo4j_1_eolID.tar.gz
 # Here is version for Zenodo. Next versions are for importing to Neo4j.
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 # step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;MAD_traits-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;MAD_traits&quot;}&apos; # + _analyzed

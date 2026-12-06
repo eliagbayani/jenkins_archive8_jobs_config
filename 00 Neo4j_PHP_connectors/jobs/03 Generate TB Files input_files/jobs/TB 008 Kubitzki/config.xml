@@ -25,7 +25,7 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 22777078_Kubitzki_et_al
-php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22777078&quot; , &quot;redownload_zip_file_YN&quot;: 0}&apos; #-&gt; https://doi.org/10.5281/zenodo.22777078
+###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22777078&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.22777078
 ###exit 0
 # downloads zip file: TB_files/22777078.zip
 # extracts to:        TB_files/22777078_Kubitzki_et_al,_trai_reco/input_files/*.*
@@ -52,17 +52,17 @@ php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;22777078&
 # ----- 01 Prepare DwCAs -----
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 22777078_Kubitzki_et_al,_trai_reco.tar.gz
-php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco&quot;, &quot;task&quot;: &quot;gen_hC_using_pID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
+###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco&quot;, &quot;task&quot;: &quot;gen_hC_using_pID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # + &apos;-with-hC&apos;
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22777078_Kubitzki_et_al,_trai_reco_finale
+###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22777078_Kubitzki_et_al,_trai_reco_finale
 
 SOURCE=&quot;22777078_Kubitzki_et_al,_trai_reco_finale_analyzed&quot;
 TARGET=&quot;22777078_Kubitzki_et_al,_trai_reco_TraitBank&quot;
@@ -83,16 +83,6 @@ exit 0
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>
-  <publishers>
-    <hudson.tasks.BuildTrigger>
-      <childProjects>TB 009 Sexual Systems and Characters OK</childProjects>
-      <threshold>
-        <name>SUCCESS</name>
-        <ordinal>0</ordinal>
-        <color>BLUE</color>
-        <completeBuild>true</completeBuild>
-      </threshold>
-    </hudson.tasks.BuildTrigger>
-  </publishers>
+  <publishers/>
   <buildWrappers/>
 </project>
