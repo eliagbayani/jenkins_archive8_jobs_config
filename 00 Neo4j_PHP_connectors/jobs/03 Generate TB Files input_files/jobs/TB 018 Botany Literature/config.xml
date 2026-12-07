@@ -26,7 +26,7 @@
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 23073330_Botany_Lite
 php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23073330&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23073330
-###exit 0
+exit 0
 # downloads zip file: TB_files/23073330.zip
 # extracts to:        TB_files/23073330_Botany_Lite/input_files/*.*
 # generates:          23073330_Botany_Lite.tar.gz
