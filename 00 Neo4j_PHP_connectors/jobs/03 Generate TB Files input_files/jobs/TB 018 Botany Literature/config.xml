@@ -25,7 +25,7 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 23073330_Botany_Lite
-###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23073330&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23073330
+php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23073330&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23073330
 ###exit 0
 # downloads zip file: TB_files/23073330.zip
 # extracts to:        TB_files/23073330_Botany_Lite/input_files/*.*
@@ -51,8 +51,8 @@
 # ----- 01 Prepare DwCAs -----
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 23073330_Botany_Lite.tar.gz
-###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
-###                         &quot;todo_with_hC&quot;: &quot;overwrite hC with ancestry if available&quot;}&apos; # + &apos;-with-hC&apos;
+php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
+                         &quot;todo_with_hC&quot;: &quot;overwrite hC with ancestry if available&quot;}&apos; # + &apos;-with-hC&apos;
 # What it does: reads 23073330_Botany_Lite.tar.gz and writes 23073330_Botany_Lite-with-hC.tar.gz, the same DwCA (other extensions carried over),
 #   with higherClassification in taxon.tab computed from the ancestry columns (kingdom, phylum, class, order, family, genus; the taxon&apos;s own name left out).
 #   Botany Lite has only &apos;family&apos;, so its hC becomes the family, e.g. &apos;Archaeplastida&apos; -&gt; &apos;Euphorbiaceae|&apos; (65,967 of 134,720 taxa).
@@ -65,20 +65,21 @@
 #   - (Nov 30, 2026) This was hardcoded for Botany Lite in DwCA_Utility.php; the parameter makes it visible here.
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
-###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23073330_Botany_Lite_finale
+php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23073330_Botany_Lite_finale
 
 SOURCE=&quot;23073330_Botany_Lite_finale_analyzed&quot;
 TARGET=&quot;23073330_Botany_Lite_TraitBank&quot;
+# step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23073330_Botany_Lite_finale&quot;, &quot;supplied_name&quot;: &quot;BotanyLit&quot;}&apos; # + _analyzed = $SOURCE
 
-# rename
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
 ls -lt &quot;$TARGET.tar.gz&quot;
@@ -86,6 +87,7 @@ ls -lt &quot;$TARGET.tar.gz&quot;
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
+# step 7:
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
 #buil other proj: [TB 019 Sensory]</command>
