@@ -75,7 +75,7 @@
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072612_Aquatic_Ecol_finale
+php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072612_Aquatic_Ecol_finale
 
 # step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol_finale&quot;, &quot;supplied_name&quot;: &quot;AquaticEcol&quot;}&apos; # + _analyzed = $SOURCE

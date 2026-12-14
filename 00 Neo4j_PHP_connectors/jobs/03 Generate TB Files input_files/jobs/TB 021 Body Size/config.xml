@@ -79,7 +79,6 @@ php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23066982_Body_Size_f
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
 ls -lt &quot;$TARGET.tar.gz&quot;
-###exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors

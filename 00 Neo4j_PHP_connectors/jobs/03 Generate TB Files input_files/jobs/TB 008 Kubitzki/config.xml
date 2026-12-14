@@ -62,7 +62,7 @@
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-###php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22777078_Kubitzki_et_al,_trai_reco_finale
+php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;22777078_Kubitzki_et_al,_trai_reco-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 22777078_Kubitzki_et_al,_trai_reco_finale
 
 SOURCE=&quot;22777078_Kubitzki_et_al,_trai_reco_finale_analyzed&quot;
 TARGET=&quot;22777078_Kubitzki_et_al,_trai_reco_TraitBank&quot;
