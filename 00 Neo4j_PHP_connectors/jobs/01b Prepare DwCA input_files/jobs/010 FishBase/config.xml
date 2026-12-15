@@ -26,25 +26,25 @@
       <command>#exit 0 #ran already Dec 3, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
-# OK 1of4: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
+# step 1of4: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: fishbase.tar.gz
 # generates FILENAME-with-hC.tar.gz
 ###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;fishbase&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #using kingdom, phylum, class, order, family, genus
 
-# OK 2of4: This use gnparser one name at a time. Not entire file.
+# step 2of4: This use gnparser one name at a time. Not entire file.
 ###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;fishbase-with-hC&quot;}&apos; #OK gen neo4j_1
 
-# OK 3of4: Start matching taxa
+# step 3of4: Start matching taxa
 ###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;fishbase-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 ### IMPORTANT: ONLY RUN steps 4 IF U WANT DWCA TO BECOME CSV FOR GRAPH DATABASE, IF NOT THEN SKIP THIS STEP:
 
 TARGET=&quot;FishBase_TraitBank_1_0.tar.gz&quot;
 
-# OK Step 5: this also converts references identifier to DOI_URL :=&gt; Taxon.tsv/Traits.tsv route
+# Step 5: this also converts references identifier to DOI_URL :=&gt; Taxon.tsv/Traits.tsv route
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;fishbase-with-hC_neo4j_1_eolID&quot;, &quot;datacite_search&quot;: false, 
                         &quot;supplied_name&quot;: &quot;FishBase&quot;}&apos; #gen +&quot;_analyzed&quot; -- use this moving forward.
-# OK Step 6 rename
+# Step 6 rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;fishbase-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
@@ -55,6 +55,13 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 php process_legacy_dwca.php _ &quot;$JSON&quot;
 exit 0 # the end
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;FishBase&quot;, &quot;folder&quot;: &quot;FishBase_TraitBank&quot;}&apos;                
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;FishBase&quot;, &quot;folder&quot;: &quot;FishBase_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
+
 
 #build other projects: [011 AmphibiaWeb text traits (15549295)]
 #002_TreatmentBank_OK</command>
