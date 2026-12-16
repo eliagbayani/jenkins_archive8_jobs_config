@@ -53,20 +53,33 @@ SOURCE=&quot;wikipedia_en_traits-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;Wikipedia_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
-### build other projects: [006 MADtraits]</command>
+# OK step 7:
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# the citation for the MoF&apos;s source values: row [Wikipedia] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git), if there is one
+JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+php process_legacy_dwca.php _ &quot;$JSON&quot;
+exit 0 # the end
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Wikipedia&quot;, &quot;folder&quot;: &quot;Wikipedia_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Wikipedia&quot;, &quot;folder&quot;: &quot;Wikipedia_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
+
+#---
+#Step 8, the upload. Step 7 (the convert) doesn&apos;t use it.
+#For example, for PanTHERIA:
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Pantheria&quot;, &quot;folder&quot;: &quot;Pantheria_TraitBank&quot;, &quot;source_concept_id&quot;: &quot;&lt;ID&gt;&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Pantheria&quot;, &quot;folder&quot;: &quot;Pantheria_TraitBank&quot;, &quot;source_concept_id&quot;: &quot;&lt;ID&gt;&quot;, &quot;publish&quot;: 1}&apos;
+#---
+
+### build other projects: [005_WoRMS_x]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
   </builders>
-  <publishers>
-    <hudson.tasks.BuildTrigger>
-      <childProjects>005_WoRMS_x</childProjects>
-      <threshold>
-        <name>SUCCESS</name>
-        <ordinal>0</ordinal>
-        <color>BLUE</color>
-        <completeBuild>true</completeBuild>
-      </threshold>
-    </hudson.tasks.BuildTrigger>
-  </publishers>
+  <publishers/>
   <buildWrappers/>
 </project>

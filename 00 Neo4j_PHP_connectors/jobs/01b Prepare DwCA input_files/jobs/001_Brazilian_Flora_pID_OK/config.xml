@@ -59,6 +59,16 @@ rm -f Brazilian_Flora_finale.tar.gz
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 
+# source_concept_id = https://doi.org/10.5281/zenodo.13321077
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Brazilian_Flora&quot;, &quot;folder&quot;: &quot;Brazilian_Flora_TraitBank&quot;}&apos;
+
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Brazilian_Flora&quot;, &quot;folder&quot;: &quot;Brazilian_Flora_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
+
+#----------------
 #build others: [002_TreatmentBank_OK]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

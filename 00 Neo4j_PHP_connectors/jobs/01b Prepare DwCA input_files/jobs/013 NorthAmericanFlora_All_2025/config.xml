@@ -41,16 +41,28 @@ php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;NorthAmericanF
 ### OK 3of4: Start matching taxa
 php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;NorthAmericanFlora_All_2025_taxaFixed-with-hC_neo4j_1&quot;, &quot;AncestryIndexVer&quot;: &quot;new&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
-### OK 4of4: Convert taxon.tab, use EOLid value for taxonID.
-### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;NorthAmericanFlora_All_2025_taxaFixed-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen NorthAmericanFlora_All_2025_taxaFixed_finale
+# step 4: removed
+# step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;NorthAmericanFlora_All_2025_taxaFixed-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;NorthAmericanFlora_All_2025&quot;}&apos; # + _analyzed
-### rename
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;NorthAmericanFlora_All_2025_taxaFixed-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;NorthAmericanFlora_All_2025_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 rm -f NorthAmericanFlora_All_2025_taxaFixed_finale.tar.gz
+
+# OK step 7:
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# the citation for the MoF&apos;s source values: row [NorthAmericanFlora_All_2025] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git), if there is one
+JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+php process_legacy_dwca.php _ &quot;$JSON&quot;
+exit 0 # the end
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;NorthAmericanFlora_All_2025&quot;, &quot;folder&quot;: &quot;NorthAmericanFlora_All_2025_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;NorthAmericanFlora_All_2025&quot;, &quot;folder&quot;: &quot;NorthAmericanFlora_All_2025_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 #build other proj: [014 Smithsonian Contributions to Botany]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

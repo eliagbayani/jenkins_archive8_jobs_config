@@ -62,6 +62,12 @@ mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 # OK step 7: Generates input_files/Taxon.tsv Traits.tsv
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;concept_id&quot;: &quot;13318109&quot;, &quot;supplied_name&quot;: &quot;AmphibiaWeb&quot;}&apos;
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;13318109_AmphibiaWeb&quot;, &quot;folder&quot;: &quot;13318109_AmphibiaWeb_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;13318109_AmphibiaWeb&quot;, &quot;folder&quot;: &quot;13318109_AmphibiaWeb_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 # the citation for the MoF&apos;s source values: row [13318109_AmphibiaWeb] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
 ### OR 
 ###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;

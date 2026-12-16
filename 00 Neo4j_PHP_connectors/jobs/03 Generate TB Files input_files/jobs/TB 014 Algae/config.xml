@@ -71,9 +71,10 @@ php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Al
 
 SOURCE=&quot;23072529_Algae_finale_analyzed&quot;
 TARGET=&quot;23072529_Algae_TraitBank&quot;
+# step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072529_Algae_finale&quot;, &quot;supplied_name&quot;: &quot;Algae&quot;}&apos; # + _analyzed = $SOURCE
 
-# rename
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
 ls -lt &quot;$TARGET.tar.gz&quot;
@@ -81,6 +82,7 @@ ls -lt &quot;$TARGET.tar.gz&quot;
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
+# step 7:
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
 #build other projects: [TB 015 Locomotion]</command>

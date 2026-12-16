@@ -25,32 +25,44 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 
-### OK 0of4: This will add a &apos;genus&apos; column in taxa extension. This is an adjustment for MoftheAES_resources.tar.gz
-### source is: MoftheAES_resources.tar.gz
-### generates: MoftheAES_resources_taxaFixed.tar.gz
-#php dwca_update_taxa.php _ &apos;{&quot;source_dwca&quot;: &quot;MoftheAES_resources&quot;, &quot;resource_id&quot;:&quot;MoftheAES_resources_taxaFixed&quot;, &quot;resource&quot;:&quot;update_taxa&quot;}&apos;
+# OK 0of4: This will add a &apos;genus&apos; column in taxa extension. This is an adjustment for MoftheAES_resources.tar.gz
+# source is: MoftheAES_resources.tar.gz
+# generates: MoftheAES_resources_taxaFixed.tar.gz
+php dwca_update_taxa.php _ &apos;{&quot;source_dwca&quot;: &quot;MoftheAES_resources&quot;, &quot;resource_id&quot;:&quot;MoftheAES_resources_taxaFixed&quot;, &quot;resource&quot;:&quot;update_taxa&quot;}&apos;
 
-### OK 1of4: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
-### source is: MoftheAES_resources_taxaFixed.tar.gz
-### generates FILENAME-with-hC.tar.gz
-#php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #using kingdom, phylum, class, order, family, genus
+# OK 1of4: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
+# source is: MoftheAES_resources_taxaFixed.tar.gz
+# generates FILENAME-with-hC.tar.gz
+php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #using kingdom, phylum, class, order, family, genus
 
-### OK 2of4: This use gnparser one name at a time. Not entire file.
+# OK 2of4: This use gnparser one name at a time. Not entire file.
 php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed-with-hC&quot;}&apos; #OK gen neo4j_1
 
-### OK 3of4: Start matching taxa
+# OK 3of4: Start matching taxa
 php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed-with-hC_neo4j_1&quot;, &quot;AncestryIndexVer&quot;: &quot;new&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
-### OK 4of4: Convert taxon.tab, use EOLid value for taxonID.
-### REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-### php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; # gen MoftheAES_resources_taxaFixed_finale
+# step 4: removed
+# step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;MoftheAES_resources_taxaFixed-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;MoftheAES_resources&quot;}&apos; # + _analyzed
-### rename
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
 SOURCE=&quot;MoftheAES_resources_taxaFixed-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;MoftheAES_resources_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 rm -f MoftheAES_resources_taxaFixed_finale.tar.gz
+
+# OK step 7:
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# the citation for the MoF&apos;s source values: row [MoftheAES_resources] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git), if there is one
+JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+php process_legacy_dwca.php _ &quot;$JSON&quot;
+exit 0 # the end
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;MoftheAES_resources&quot;, &quot;folder&quot;: &quot;MoftheAES_resources_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;MoftheAES_resources&quot;, &quot;folder&quot;: &quot;MoftheAES_resources_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 
 #build other projects: [013 NorthAmericanFlora_All_2025]</command>
       <configuredLocalRules/>

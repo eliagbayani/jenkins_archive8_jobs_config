@@ -23,14 +23,21 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>cd /var/www/html/eol_php8_code/update_resources/connectors
-###php brazilian_flora.php jenkins
+      <command>#How to get the source zip file:
+#From: https://ipt.jbrj.gov.br/jbrj/resource?r=lista_especies_flora_brasil
+#Get the URL: https://ipt.jbrj.gov.br/jbrj/archive.do?r=lista_especies_flora_brasil&amp;v=393.434
+#Download: 
+#wget -c &quot;https://ipt.jbrj.gov.br/jbrj/archive.do?r=lista_especies_flora_brasil&amp;v=393.434&quot; -O lista_especies_flora_brasil.zip
+
+cd /var/www/html/eol_php8_code/update_resources/connectors
+php brazilian_flora.php jenkins
+# source is: lista_especies_flora_brasil.zip
 # generates BF.tar.gz
-# run once only since the source is static file: https://editors.eol.org/other_files/GBIF_DwCA/lista_especies_flora_brasil.zip
+exit 0
 
 php mov_taxaRef_toMOF.php jenkins &apos;{&quot;resource_id&quot;:&quot;Brazilian_Flora&quot;}&apos;
+# source is: BF.tar.gz
 # generates Brazilian_Flora.tar.gz
-# run once also
 </command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

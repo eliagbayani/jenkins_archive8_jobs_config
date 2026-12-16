@@ -1,0 +1,64 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <jenkins.model.BuildDiscarderProperty>
+      <strategy class="hudson.tasks.LogRotator">
+        <daysToKeep>-1</daysToKeep>
+        <numToKeep>5</numToKeep>
+        <artifactDaysToKeep>-1</artifactDaysToKeep>
+        <artifactNumToKeep>-1</artifactNumToKeep>
+        <removeLastBuild>false</removeLastBuild>
+      </strategy>
+    </jenkins.model.BuildDiscarderProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#exit 0
+cd /var/www/html/eol_php8_code/update_resources/connectors
+
+### JUST A UTILITY. This one you&apos;ll need to edit the PHP file and enter wich taxon file you want to process.
+#php gen_higherClass.php
+
+# step 1: *Has parentID but no value. Has ancestry values.
+# This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
+# source is: TreatmentBank_final.tar.gz
+# generates FILENAME-with-hC.tar.gz
+php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos;
+
+# step 2: This use gnparser one name at a time. Not entire file.
+php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC&quot;}&apos; #OK gen neo4j_1
+
+# step 3: Start matching taxa
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+
+#step 5:
+php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;TreatmentBank&quot;}&apos; # + _analyzed
+
+#step 6: rename
+cd /var/www/html/eol_php8_code/applications/content_server/resources
+SOURCE=&quot;TreatmentBank_final-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
+TARGET=&quot;TreatmentBank_TraitBank_1_0.tar.gz&quot;
+mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
+
+# step 7: convert the DwCA to TraitBank input files (Taxon.tsv, Traits.tsv, Sources.tsv) -&gt; TB_files_from_DwCA/xxx/input_files/
+cd /var/www/html/eol_php8_code/update_resources/connectors
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+
+
+### Build other projects: [003_Global_Biotic_Interactions_OK]</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

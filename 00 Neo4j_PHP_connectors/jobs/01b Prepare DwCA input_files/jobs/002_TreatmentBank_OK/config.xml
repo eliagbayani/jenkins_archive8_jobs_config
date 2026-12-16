@@ -33,13 +33,13 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: TreatmentBank_final.tar.gz
 # generates FILENAME-with-hC.tar.gz
-php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos;
+###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos;
 
 # step 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC&quot;}&apos; #OK gen neo4j_1
+###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC&quot;}&apos; #OK gen neo4j_1
 
 # step 3: Start matching taxa
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 
 #step 5:
 php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;TreatmentBank_final-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;TreatmentBank&quot;}&apos; # + _analyzed
@@ -53,7 +53,15 @@ mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 # step 7: convert the DwCA to TraitBank input files (Taxon.tsv, Traits.tsv, Sources.tsv) -&gt; TB_files_from_DwCA/xxx/input_files/
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+exit 0
 
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TreatmentBank&quot;, &quot;folder&quot;: &quot;TreatmentBank_TraitBank&quot;, 
+###                                &quot;source_concept_id&quot;: &quot;13321534&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TreatmentBank&quot;, &quot;folder&quot;: &quot;TreatmentBank_TraitBank&quot;, 
+###                                &quot;source_concept_id&quot;: &quot;13321534&quot;, &quot;publish&quot;: 1}&apos;
 
 ### Build other projects: [003_Global_Biotic_Interactions_OK]</command>
       <configuredLocalRules/>

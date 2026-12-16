@@ -52,6 +52,12 @@ rm -f 20_ENV_final_finale.tar.gz
 # step 7: convert the DwCA to TraitBank input files (Taxon.tsv, Traits.tsv, Sources.tsv) -> TB_files_from_DwCA/ZooKeys_TraitBank/input_files/
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;ZooKeys_TraitBank_1_0.tar.gz&quot;}&apos;
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;ZooKeys&quot;, &quot;folder&quot;: &quot;ZooKeys_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;ZooKeys&quot;, &quot;folder&quot;: &quot;ZooKeys_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 #build other projects: [019 Fungi ecomorphological trait data]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

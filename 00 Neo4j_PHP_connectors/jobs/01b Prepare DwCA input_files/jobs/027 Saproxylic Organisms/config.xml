@@ -54,6 +54,19 @@ SOURCE=&quot;saproxylicnov25_taxaFixed-with-hC_neo4j_1_eolID_analyzed.tar.gz&quo
 TARGET=&quot;saproxylicnov25_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 rm -f saproxylicnov25_taxaFixed_finale.tar.gz
+
+# OK step 7:
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# the citation for the MoF&apos;s source values: row [saproxylicnov25] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git), if there is one
+JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+php process_legacy_dwca.php _ &quot;$JSON&quot;
+exit 0 # the end
+
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;saproxylicnov25&quot;, &quot;folder&quot;: &quot;saproxylicnov25_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;saproxylicnov25&quot;, &quot;folder&quot;: &quot;saproxylicnov25_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 #build other projects: [016 Zoosystematics and Evolution (834)]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

@@ -24,8 +24,11 @@ So when connector runs, all lookup is cached already, faster process for connect
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>cd /var/www/html/eol_php8_code/update_resources/connectors
-###php do_full_reference_search.php _ &apos;{&quot;task&quot;: &quot;search_DOIs_for_full_references&quot;, &quot;file&quot;: &quot;/Volumes/Crucial_2TB/eol_resources/divide_and_conquer/reference_GloBi.tab&quot;}&apos;
+      <command># Early caching of the calls to CrossRef
+cd /var/www/html/eol_php8_code/update_resources/connectors
+php do_full_reference_search.php _ &apos;{&quot;task&quot;: &quot;search_DOIs_for_full_references&quot;, 
+                                     &quot;file&quot;: &quot;/Volumes/Crucial_2TB/eol_resources/divide_and_conquer/reference_GloBI_2.tab&quot;}&apos;
+###                                     this can just run in analyze_MoF
 #&quot;start&quot;: 226747
 
 #FishBase can start now. In Jenkins, job &quot;06 Search Full Reference&quot;:

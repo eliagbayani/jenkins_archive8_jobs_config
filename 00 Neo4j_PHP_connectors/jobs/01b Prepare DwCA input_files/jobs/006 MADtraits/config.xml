@@ -54,6 +54,12 @@ rm -f MAD_traits_finale.tar.gz
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
 
+# OK step 8:
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;MAD_traits&quot;, &quot;folder&quot;: &quot;MAD_traits_TraitBank&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;MAD_traits&quot;, &quot;folder&quot;: &quot;MAD_traits_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
+
 ### build other projects: [007 AntWeb traits]
 ### 010 FishBase</command>
       <configuredLocalRules/>
