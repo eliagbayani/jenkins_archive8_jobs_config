@@ -28,7 +28,9 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>exit 0 #graceful exit #working but not yet time #ACTUALLY BEING RUN IN eol-archive
+      <command>exit 0 #graceful exit #working but not yet time #ACTUALLY BEING RUN IN eol-archive, supposedly...
+# I just sent request to Bart, to allow us access to their downloads - 20Dec2026
+
 ## working OK
 cd /extra/other_files/WoRMS/
 ls -lt

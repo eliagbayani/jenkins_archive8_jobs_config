@@ -33,34 +33,36 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # generates FILENAME-with-hC.tar.gz
 
 # OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC&quot;}&apos; #OK gen neo4j_1
+#### RUN ALREADY: php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC&quot;}&apos; #OK gen neo4j_1
 
 # OK 3: Start matching taxa:
-php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
+#### RUN ALREADY: php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;legacy_dwca&quot;}&apos; #OK gen +_eolID
 # step 4: removed
 # step 5:
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;, &quot;other_year_search&quot;: false}&apos; # + _analyzed
+#### RUN ALREADY: php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;globi_assoc-with-hC_neo4j_1_eolID&quot;, &quot;supplied_name&quot;: &quot;GloBI&quot;, &quot;other_year_search&quot;: false}&apos; # + _analyzed
 
 # step 6: rename
-### RUN ALREADY cd /var/www/html/eol_php8_code/applications/content_server/resources
-SOURCE=&quot;globi_assoc-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
-TARGET=&quot;GloBI_TraitBank_1_0.tar.gz&quot;
-### RUN ALREADY mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
+#### RUN ALREADY: cd /var/www/html/eol_php8_code/applications/content_server/resources
+#### RUN ALREADY: SOURCE=&quot;globi_assoc-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
+#### RUN ALREADY: TARGET=&quot;GloBI_TraitBank_1_0.tar.gz&quot;
+#### RUN ALREADY: mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
 # OK step 7:
 cd /var/www/html/eol_php8_code/update_resources/connectors
 # the citation for the MoF&apos;s source values: update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git)
-JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
-php process_legacy_dwca.php _ &quot;$JSON&quot;
+#### RUN ALREADY: JSON=&apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos;
+#### RUN ALREADY: php process_legacy_dwca.php _ &quot;$JSON&quot;
 exit 0 # the end
 
 # source_concept_id = https://doi.org/10.5281/zenodo.13321022 globi_assoc.tar.gz
 
 # OK step 8:
 # new record: a draft, for review
-###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;GloBI&quot;, &quot;folder&quot;: &quot;GloBI_TraitBank&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;GloBI&quot;, &quot;folder&quot;: &quot;GloBI_TraitBank&quot;, 
+                                &quot;source_concept_id&quot;: 13321022}&apos;
 # publishes that draft (cannot be undone)
-###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;GloBI&quot;, &quot;folder&quot;: &quot;GloBI_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;GloBI&quot;, &quot;folder&quot;: &quot;GloBI_TraitBank&quot;, 
+                                &quot;source_concept_id&quot;: 13321022, &quot;publish&quot;: 1}&apos;
 
 #build other projects: [004_Wikipedia_traits_OK]</command>
       <configuredLocalRules/>
