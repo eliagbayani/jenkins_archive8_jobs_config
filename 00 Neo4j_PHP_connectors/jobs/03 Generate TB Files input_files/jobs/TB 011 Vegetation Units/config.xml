@@ -77,6 +77,13 @@ ls -lt &quot;$TARGET.tar.gz&quot;
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
+
+# step 8:
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Vegetation Units&quot;, &quot;folder&quot;: &quot;23066416_Vegetation_Unit_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24789049}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Vegetation Units&quot;, &quot;folder&quot;: &quot;23066416_Vegetation_Unit_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24789049, &quot;publish&quot;: 1}&apos;
+
 #build other projects: [TB 012 Cultivation and Use]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

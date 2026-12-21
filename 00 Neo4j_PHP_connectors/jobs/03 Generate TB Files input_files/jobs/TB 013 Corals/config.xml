@@ -69,22 +69,29 @@
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072351_Corals-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072351_Corals_finale
+###RUN ALREADY: php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072351_Corals-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072351_Corals_finale
 
 SOURCE=&quot;23072351_Corals_finale_analyzed&quot;
 TARGET=&quot;23072351_Corals_TraitBank&quot;
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072351_Corals_finale&quot;, &quot;supplied_name&quot;: &quot;Corals&quot;}&apos; # + _analyzed = $SOURCE
+###RUN ALREADY: php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072351_Corals_finale&quot;, &quot;supplied_name&quot;: &quot;Corals&quot;}&apos; # + _analyzed = $SOURCE
 
 # rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
-ls -lt &quot;$TARGET.tar.gz&quot;
-###exit 0
+###RUN ALREADY: mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+###RUN ALREADY: ls -lt &quot;$TARGET.tar.gz&quot;
+#exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
-exit 0
+###RUN ALREADY: php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
+#exit 0
+
+# step 8:
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Corals&quot;, &quot;folder&quot;: &quot;23072351_Corals_TraitBank&quot;, 
+###                                &quot;source_record&quot;: 24841911}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Corals&quot;, &quot;folder&quot;: &quot;23072351_Corals_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24841911, &quot;publish&quot;: 1}&apos;
+
 #build other projects: [TB 014 Algae]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

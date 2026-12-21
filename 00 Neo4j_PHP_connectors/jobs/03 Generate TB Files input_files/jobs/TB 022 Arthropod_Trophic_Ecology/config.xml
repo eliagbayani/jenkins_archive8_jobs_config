@@ -101,6 +101,13 @@ ls -lt &quot;$TARGET.tar.gz&quot;
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
+
+# step 8:
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Arthropod Trophic Ecology&quot;, &quot;folder&quot;: &quot;24478349_Arthropod_Trop_Ecol_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24511015}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Arthropod Trophic Ecology&quot;, &quot;folder&quot;: &quot;24478349_Arthropod_Trop_Ecol_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24511015, &quot;publish&quot;: 1}&apos;
+
 #TB 010 Circadian Rhythm</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

@@ -99,6 +99,14 @@ cd /var/www/html/eol_php8_code/applications/content_server/resources
 mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
 ls -lt &quot;$TARGET.tar.gz&quot;
 exit 0
+
+# step 8:
+# (Brusca isn&apos;t processed yet: run steps 1-7 first, then use its latest record)
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Brusca and Brusca, trait records and taxonomic metadata&quot;, &quot;folder&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24511996}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Brusca and Brusca, trait records and taxonomic metadata&quot;, &quot;folder&quot;: &quot;22777311_Brusca_and_Brus_trai_reco_and_taxo_meta_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24511996, &quot;publish&quot;: 1}&apos;
+
 #======================================== end of Part 2
 #build other proj: [TB 005 Dietary Traits]</command>
       <configuredLocalRules/>

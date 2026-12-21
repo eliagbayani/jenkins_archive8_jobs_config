@@ -88,6 +88,13 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 # step 7:
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
+
+# step 8:
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body type&quot;, &quot;folder&quot;: &quot;22948922_Body_type_TraitBank&quot;, 
+                                &quot;source_record&quot;: 23427002}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body type&quot;, &quot;folder&quot;: &quot;22948922_Body_type_TraitBank&quot;, 
+                                &quot;source_record&quot;: 23427002, &quot;publish&quot;: 1}&apos;
+
 #build other proj: [TB 008 Kubitzki]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>

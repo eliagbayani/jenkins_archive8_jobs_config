@@ -84,6 +84,12 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
 exit 0
 
+# step 8:
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;PalmTraits&quot;, &quot;folder&quot;: &quot;22943003_PalmTraits_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24756901}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;PalmTraits&quot;, &quot;folder&quot;: &quot;22943003_PalmTraits_TraitBank&quot;, 
+                                &quot;source_record&quot;: 24756901, &quot;publish&quot;: 1}&apos;
+
 #build other projects: [TB 003 22923616_Fung_ecol_trai_reco_and_taxo_meta]</command>
       <configuredLocalRules/>
     </hudson.tasks.Shell>
