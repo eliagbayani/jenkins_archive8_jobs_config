@@ -87,10 +87,8 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 #exit 0
 
 # step 8:
-###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Algae&quot;, &quot;folder&quot;: &quot;23072529_Algae_TraitBank&quot;, 
-###                                &quot;source_record&quot;: 25298042}&apos;
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Algae&quot;, &quot;folder&quot;: &quot;23072529_Algae_TraitBank&quot;, 
-                                &quot;source_record&quot;: 25298042, &quot;publish&quot;: 1}&apos;
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Algae&quot;, &quot;folder&quot;: &quot;23072529_Algae_TraitBank&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Algae&quot;, &quot;folder&quot;: &quot;23072529_Algae_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 
 #build other projects: [TB 015 Locomotion]</command>
       <configuredLocalRules/>

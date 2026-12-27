@@ -95,10 +95,8 @@ php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$T
 exit 0
 
 # step 8:
-###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TRY plant traits&quot;, &quot;folder&quot;: &quot;23073232_TRY_plan_trai_TraitBank&quot;, 
-###                                &quot;source_record&quot;: 24789233}&apos;
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TRY plant traits&quot;, &quot;folder&quot;: &quot;23073232_TRY_plan_trai_TraitBank&quot;, 
-                                &quot;source_record&quot;: 24789233, &quot;publish&quot;: 1}&apos;
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TRY plant traits&quot;, &quot;folder&quot;: &quot;23073232_TRY_plan_trai_TraitBank&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;TRY plant traits&quot;, &quot;folder&quot;: &quot;23073232_TRY_plan_trai_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 
 #build other projects: [TB 018 Botany Literature]</command>
       <configuredLocalRules/>

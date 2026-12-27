@@ -89,10 +89,8 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 #exit 0
 
 # step 8:
-###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Cultivation and Use&quot;, &quot;folder&quot;: &quot;23067266_Cultivation_and_Use_TraitBank&quot;, 
-###                                &quot;source_record&quot;: 24841395}&apos;
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Cultivation and Use&quot;, &quot;folder&quot;: &quot;23067266_Cultivation_and_Use_TraitBank&quot;, 
-                                &quot;source_record&quot;: 24841395, &quot;publish&quot;: 1}&apos;
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Cultivation and Use&quot;, &quot;folder&quot;: &quot;23067266_Cultivation_and_Use_TraitBank&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Cultivation and Use&quot;, &quot;folder&quot;: &quot;23067266_Cultivation_and_Use_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 
 #build other proj: [TB 013 Corals]</command>
       <configuredLocalRules/>

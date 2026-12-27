@@ -86,10 +86,8 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 #exit 0
 
 # step 8:
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body Size&quot;, &quot;folder&quot;: &quot;23066982_Body_Size_TraitBank&quot;, 
-                                &quot;source_record&quot;: 25100646}&apos;
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body Size&quot;, &quot;folder&quot;: &quot;23066982_Body_Size_TraitBank&quot;, 
-                                &quot;source_record&quot;: 25100646, &quot;publish&quot;: 1}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body Size&quot;, &quot;folder&quot;: &quot;23066982_Body_Size_TraitBank&quot;}&apos;
+php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Body Size&quot;, &quot;folder&quot;: &quot;23066982_Body_Size_TraitBank&quot;, &quot;publish&quot;: 1}&apos;
 
 #build other projects: [TB 022 Arthropod_Trophic_Ecology]</command>
       <configuredLocalRules/>
