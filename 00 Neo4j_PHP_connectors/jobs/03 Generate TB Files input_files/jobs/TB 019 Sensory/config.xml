@@ -23,8 +23,7 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>php -v
-cd /var/www/html/eol_php8_code/update_resources/connectors
+      <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 23073052_Sensory
 ###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23073052&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23073052
 ###exit 0
@@ -72,30 +71,31 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 ###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
-###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+exit 0
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23073052_Sensory_finale
+###RUN ALREADY: php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23073052_Sensory_finale
 
 SOURCE=&quot;23073052_Sensory_finale_analyzed&quot;
 TARGET=&quot;23073052_Sensory_TraitBank&quot;
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory_finale&quot;, &quot;supplied_name&quot;: &quot;Sensory&quot;}&apos; # + _analyzed = $SOURCE
+###RUN ALREADY: php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23073052_Sensory_finale&quot;, &quot;supplied_name&quot;: &quot;Sensory&quot;}&apos; # + _analyzed = $SOURCE
 
 # rename
-cd /var/www/html/eol_php8_code/applications/content_server/resources
-mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
-ls -lt &quot;$TARGET.tar.gz&quot;
-###exit 0
+###RUN ALREADY: cd /var/www/html/eol_php8_code/applications/content_server/resources
+###RUN ALREADY: mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+###RUN ALREADY: ls -lt &quot;$TARGET.tar.gz&quot;
+#exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
-exit 0
+###RUN ALREADY: php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
+#exit 0
 
 # step 8:
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Sensory&quot;, &quot;folder&quot;: &quot;23073052_Sensory_TraitBank&quot;, 
-                                &quot;source_record&quot;: 23751776}&apos;
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Sensory&quot;, &quot;folder&quot;: &quot;23073052_Sensory_TraitBank&quot;, 
+###                                &quot;source_record&quot;: 23751776}&apos;
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Sensory&quot;, &quot;folder&quot;: &quot;23073052_Sensory_TraitBank&quot;, 
                                 &quot;source_record&quot;: 23751776, &quot;publish&quot;: 1}&apos;
 

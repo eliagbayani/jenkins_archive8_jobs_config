@@ -25,8 +25,8 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 23072941_Locomotion
-php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23072941&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23072941
-###exit 0
+###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23072941&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos; #-&gt; https://doi.org/10.5281/zenodo.23072941
+#exit 0
 # downloads zip file: TB_files/23072941.zip
 # extracts to:        TB_files/23072941_Locomotion/input_files/*.*
 # generates:          23072941_Locomotion.tar.gz
@@ -51,16 +51,16 @@ php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23072941&
 #OK 0: case where lifeStage|bodyPart is a col in MoF =&gt; move to a col in occurrence.
 # source: 23072941_Locomotion.tar.gz
 # generates: 23072941_Locomotion_meta_recoded.tar.gz
-php resource_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion_meta_recoded&quot;, &quot;task&quot;: &quot;metadata_recoding&quot;}&apos;
-cd /var/www/html/eol_php8_code/applications/content_server/resources
-cp 23072941_Locomotion_meta_recoded.tar.gz 23072941_Locomotion.tar.gz #back to filename of source
+###RUN ALREADY: php resource_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion_meta_recoded&quot;, &quot;task&quot;: &quot;metadata_recoding&quot;}&apos;
+###RUN ALREADY: cd /var/www/html/eol_php8_code/applications/content_server/resources
+###RUN ALREADY: cp 23072941_Locomotion_meta_recoded.tar.gz 23072941_Locomotion.tar.gz #back to filename of source
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 # ----- 01 Prepare DwCAs -----
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 23072941_Locomotion.tar.gz
-php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
-                         &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos; # + &apos;-with-hC&apos;
+###RUN ALREADY: php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
+###RUN ALREADY:                          &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos; # + &apos;-with-hC&apos;
 # What it does: reads 23072941_Locomotion.tar.gz and writes 23072941_Locomotion-with-hC.tar.gz, the same DwCA (other extensions carried over),
 #   with higherClassification in taxon.tab computed from the ancestry columns (kingdom, phylum, class, order, family, genus) only where it is blank.
 # About &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;: Locomotion&apos;s taxon.tab (Nov 30, 2026) has no higherClassification column, so hC is computed for
@@ -68,37 +68,38 @@ php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion
 #   (&quot;Will NOT compute higherClassification anymore&quot;) with no -with-hC file; with it, existing hC is kept and only the blank ones are filled. (Nov 30, 2026) This was hardcoded in DwCA_Utility.php; the parameter makes it visible here.
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+###RUN ALREADY: php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
 php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+exit 0
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072941_Locomotion_finale
+###RUN ALREADY: php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23072941_Locomotion_finale
 
 SOURCE=&quot;23072941_Locomotion_finale_analyzed&quot;
 TARGET=&quot;23072941_Locomotion_TraitBank&quot;
 # step 5:
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion_finale&quot;, &quot;supplied_name&quot;: &quot;Locomotion&quot;}&apos; # + _analyzed = $SOURCE
+###RUN ALREADY: php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23072941_Locomotion_finale&quot;, &quot;supplied_name&quot;: &quot;Locomotion&quot;}&apos; # + _analyzed = $SOURCE
 
 # step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
-ls -lt &quot;$TARGET.tar.gz&quot;
-###exit 0
+###RUN ALREADY: mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+###RUN ALREADY: ls -lt &quot;$TARGET.tar.gz&quot;
+#exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
 # step 7:
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
-exit 0
+###RUN ALREADY: php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
+#exit 0
 
 # step 8:
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Locomotion&quot;, &quot;folder&quot;: &quot;23072941_Locomotion_TraitBank&quot;, 
+###                                &quot;source_record&quot;: 25527389}&apos;
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Locomotion&quot;, &quot;folder&quot;: &quot;23072941_Locomotion_TraitBank&quot;, 
-                                &quot;source_record&quot;: 23923832}&apos;
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Locomotion&quot;, &quot;folder&quot;: &quot;23072941_Locomotion_TraitBank&quot;, 
-                                &quot;source_record&quot;: 23923832, &quot;publish&quot;: 1}&apos;
+                                &quot;source_record&quot;: 25527389, &quot;publish&quot;: 1}&apos;
 
 #Build other projects: [TB 016 Reef Dwellers]</command>
       <configuredLocalRules/>

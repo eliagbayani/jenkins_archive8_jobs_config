@@ -25,8 +25,8 @@
     <hudson.tasks.Shell>
       <command>cd /var/www/html/eol_php8_code/update_resources/connectors
 #======================================== Part 1 https://doi.org/10.5281/zenodo.23067562 23067562_Biochemistry_and_Natu_Prod
-###php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23067562&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos;  	#-&gt; Biochemistry and Natural Products
-###exit 0
+###RUN ALREADY: php convert_new_model_2DwCA.php _ &apos;{&quot;concept_id&quot;: &quot;23067562&quot; , &quot;redownload_zip_file_YN&quot;: 1}&apos;  	#-&gt; Biochemistry and Natural Products
+#exit 0
 #downloads zip file: TB_files/23067562.zip
 #extracts to:        TB_files/23067562_Biochemistry_and_Natu_Prod/input_files/*.*
 #generates:          23067562_Biochemistry_and_Natu_Prod.tar.gz
@@ -41,8 +41,8 @@
 #OK 1: This will add higherClassification in taxon.tab and rebuild the DwCA. With carry-over of other extensions.
 # source is: 23067562_Biochemistry_and_Natu_Prod.tar.gz
 # generates FILENAME-with-hC.tar.gz
-###php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
-###                         &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos; # + &apos;-with-hC&apos;
+###RUN ALREADY: php dwca_utility.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod&quot;, &quot;task&quot;: &quot;gen_hC_using_ancestry&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;, 
+###RUN ALREADY:                          &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot;}&apos; # + &apos;-with-hC&apos;
 # What it does: reads 23067562_Biochemistry_and_Natu_Prod.tar.gz and writes 23067562_Biochemistry_and_Natu_Prod-with-hC.tar.gz, the same DwCA (other extensions carried over),
 #   with higherClassification in taxon.tab computed from the ancestry columns (kingdom, phylum, class, order, family, genus) only where it is blank.
 # Why &quot;todo_with_hC&quot;: &quot;compute hC only if it is blank&quot; is needed: this taxon.tab already has a higherClassification column. Without todo_with_hC,
@@ -50,36 +50,38 @@
 #   With this value, every existing hC is kept and only the blank ones are filled. (Nov 30, 2026) This was hardcoded in DwCA_Utility.php; the parameter makes it visible here.
 
 #OK 2: This use gnparser one name at a time. Not entire file.
-###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
+###RUN ALREADY: php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 # --- DWCA NOT FOUND; higherClassification already exists. BUT ITS ORIG HC IS NO GOOD, SO WE STICK WITH OUR GENERATED HC
 ###xxxphp run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1 
 
 #OK 3: Start matching taxa
-###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+###RUN ALREADY: php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
-php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23067562_Biochemistry_and_Natu_Prod_finale
+###RUN ALREADY: php use_EOLid_as_taxonID.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod-with-hC_neo4j_1_eolID&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; # gen 23067562_Biochemistry_and_Natu_Prod_finale
 
 SOURCE=&quot;23067562_Biochemistry_and_Natu_Prod_finale_analyzed&quot;
 TARGET=&quot;23067562_Biochemistry_and_Natu_Prod_TraitBank&quot;
-php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod_finale&quot;, &quot;supplied_name&quot;: &quot;BiochemNatProd&quot;}&apos; # + _analyzed = $SOURCE
+# step 5:
+###RUN ALREADY: php analyze_MoF.php _ &apos;{&quot;resource_id&quot;: &quot;23067562_Biochemistry_and_Natu_Prod_finale&quot;, &quot;supplied_name&quot;: &quot;BiochemNatProd&quot;}&apos; # + _analyzed = $SOURCE
 
-# rename
+# step 6: rename
 cd /var/www/html/eol_php8_code/applications/content_server/resources
-mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
-ls -lt &quot;$TARGET.tar.gz&quot;
-###exit 0
+###RUN ALREADY: mv &quot;$SOURCE.tar.gz&quot; &quot;$TARGET.tar.gz&quot;
+###RUN ALREADY: ls -lt &quot;$TARGET.tar.gz&quot;
+#exit 0
 #======================================== end of Part 2
 #======================================== Part 3
 cd /var/www/html/eol_php8_code/update_resources/connectors
-php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
-exit 0
+# step 7:
+###RUN ALREADY: php generate_TB_files.php _ &apos;{&quot;resource_id&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;}&apos; #Generates the /input_files/ back to TB_files.
+#exit 0
 
 # step 8:
-php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Biochemistry and Natural Products&quot;, &quot;folder&quot;: &quot;23067562_Biochemistry_and_Natu_Prod_TraitBank&quot;, 
-                                &quot;source_record&quot;: 24756642}&apos;
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Biochemistry and Natural Products&quot;, &quot;folder&quot;: &quot;23067562_Biochemistry_and_Natu_Prod_TraitBank&quot;, 
+###                                &quot;source_record&quot;: 24756642}&apos;
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Biochemistry and Natural Products&quot;, &quot;folder&quot;: &quot;23067562_Biochemistry_and_Natu_Prod_TraitBank&quot;, 
                                 &quot;source_record&quot;: 24756642, &quot;publish&quot;: 1}&apos;
 

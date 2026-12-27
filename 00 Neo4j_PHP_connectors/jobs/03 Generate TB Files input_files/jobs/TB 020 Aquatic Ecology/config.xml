@@ -71,7 +71,8 @@
 ###php run_gnparser_dwca.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol-with-hC&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen neo4j_1
 
 #OK 3: Start matching taxa
-###php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+php match_taxa_2DH.php _ &apos;{&quot;resource_id&quot;: &quot;23072612_Aquatic_Ecol-with-hC_neo4j_1&quot;, &quot;resource_type&quot;: &quot;TB_dwca&quot;}&apos; #OK gen +_eolID
+exit 0
 
 #OK 4: Convert taxon.tab, use EOLid value for taxonID.
 # REMINDER: Multiple scinames with different taxonIDs have the same canonical thus will have the same EOLid
@@ -94,6 +95,7 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 #exit 0
 
 # step 8:
+exit 0
 ###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Aquatic Ecology&quot;, &quot;folder&quot;: &quot;23072612_Aquatic_Ecol_TraitBank&quot;, 
 ###                                &quot;source_record&quot;: 24842167}&apos;
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_DMTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Aquatic Ecology&quot;, &quot;folder&quot;: &quot;23072612_Aquatic_Ecol_TraitBank&quot;, 
