@@ -23,7 +23,8 @@
   <concurrentBuild>false</concurrentBuild>
   <builders>
     <hudson.tasks.Shell>
-      <command>#exit 0 #ran already Dec 28, 2026
+      <command># From: http://localhost:8081/job/01%20EOL%20Connectors/job/Brazilian%20Flora/
+#exit 0 #ran already Dec 28, 2026
 cd /var/www/html/eol_php8_code/update_resources/connectors
 
 ### JUST A UTILITY. This one you&apos;ll need to edit the PHP file and enter wich taxon file you want to process.
