@@ -1,7 +1,8 @@
 <?xml version='1.1' encoding='UTF-8'?>
-<com.cloudbees.hudson.plugins.folder.Folder plugin="cloudbees-folder@6.1012.v79a_86a_1ea_c1f">
+<com.cloudbees.hudson.plugins.folder.Folder plugin="cloudbees-folder@6.1106.v3a_d9a_6d2465e">
+  <actions/>
   <description></description>
-  <displayName>02 Generate CSVs for Import</displayName>
+  <displayName>02 Generate CSVs for Import (old trait schema)</displayName>
   <properties/>
   <folderViews class="com.cloudbees.hudson.plugins.folder.views.DefaultFolderViewHolder">
     <views>

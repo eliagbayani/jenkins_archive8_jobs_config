@@ -33,7 +33,7 @@ cd /var/www/html/eol_php8_code/update_resources/connectors
 php brazilian_flora.php jenkins
 # source is: lista_especies_flora_brasil.zip
 # generates BF.tar.gz
-exit 0
+#exit 0
 
 php mov_taxaRef_toMOF.php jenkins &apos;{&quot;resource_id&quot;:&quot;Brazilian_Flora&quot;}&apos;
 # source is: BF.tar.gz
