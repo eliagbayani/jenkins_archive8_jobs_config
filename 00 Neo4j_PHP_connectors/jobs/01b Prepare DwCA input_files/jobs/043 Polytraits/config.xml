@@ -49,6 +49,14 @@ SOURCE=&quot;polytraits_new-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;polytraits_new_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
+# step 6.1: upload the transformed DwCA ($TARGET) to Zenodo, in the community eol_for_traitbank (https://zenodo.org/communities/eol_for_traitbank/)
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_pre_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Polytraits&quot;, &quot;source_file&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;, &quot;source_concept_id&quot;: &quot;13318031&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_pre_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Polytraits&quot;, &quot;source_file&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;, &quot;source_concept_id&quot;: &quot;13318031&quot;, &quot;publish&quot;: 1}&apos;
+#exit 0
+
 # OK step 7:
 cd /var/www/html/eol_php8_code/update_resources/connectors
 # the citation for the MoF&apos;s source values: row [polytraits_new] of update_resources/connectors/files/legacy_dwca_source_citations.tsv (in git), if there is one

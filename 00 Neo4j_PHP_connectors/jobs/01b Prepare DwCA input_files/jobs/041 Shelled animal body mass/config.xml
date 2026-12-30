@@ -52,6 +52,14 @@ SOURCE=&quot;ShelledAnimalBodyMass-with-hC_neo4j_1_eolID_analyzed.tar.gz&quot;
 TARGET=&quot;ShelledAnimalBodyMass_TraitBank_1_0.tar.gz&quot;
 mv &quot;$SOURCE&quot; &quot;$TARGET&quot; &amp;&amp; ls -lt &quot;$TARGET&quot;
 
+# step 6.1: upload the transformed DwCA ($TARGET) to Zenodo, in the community eol_for_traitbank (https://zenodo.org/communities/eol_for_traitbank/)
+cd /var/www/html/eol_php8_code/update_resources/connectors
+# new record: a draft, for review
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_pre_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Shelled animal body mass&quot;, &quot;source_file&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;, &quot;source_concept_id&quot;: &quot;13312748&quot;}&apos;
+# publishes that draft (cannot be undone)
+###php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;upload_pre_dwcaTraits_2Zenodo&quot;, &quot;name&quot;: &quot;Shelled animal body mass&quot;, &quot;source_file&quot;: &quot;&apos;&quot;$TARGET&quot;&apos;&quot;, &quot;source_concept_id&quot;: &quot;13312748&quot;, &quot;publish&quot;: 1}&apos;
+#exit 0
+
 # step 7: convert the DwCA to TraitBank input files (Taxon.tsv, Traits.tsv, Sources.tsv) -> TB_files_from_DwCA/ShelledAnimalBodyMass_TraitBank/input_files/
 cd /var/www/html/eol_php8_code/update_resources/connectors
 php process_legacy_dwca.php _ &apos;{&quot;task&quot;: &quot;convert_dwca_to_new_input_files&quot;, &quot;source&quot;: &quot;ShelledAnimalBodyMass_TraitBank_1_0.tar.gz&quot;}&apos;
